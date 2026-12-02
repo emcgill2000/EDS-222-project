@@ -25,5 +25,7 @@ Raw data used in this project is in the data/ directory. Raw data were downloade
 
 All project contributions by Elijah McGill
 
+## References
+
 https://research.fs.usda.gov/products/dataandtools/fia-datamart
 
