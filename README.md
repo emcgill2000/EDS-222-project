@@ -1,5 +1,9 @@
 # EDS 222 final project: impacts of financialized timberland ownership on forest fire and density in Oregon
 
+## Rendered Blog Post
+https://emcgill2000.github.io/EDS-222-project/reports/blog-post.html
+
+
 ## Purpose
 This repository contains all relevant data and code for my final project for EDS 222, Fall 2026. This projecte examines the impacts of financialized timberland ownership in Oregon.
 

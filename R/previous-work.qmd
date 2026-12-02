@@ -1,0 +1,224 @@
+
+# Exploratory data analysis for your final project
+
+Your final project is a **_technical blog post_** that uses a statistical model to answer an environmental data science question. The full description and rubric are on the [course website](https://eds-222-stats-f26.github.io/final-project.html).
+
+This exploratory analysis is the first checkpoint for that project. Like all the final project checkpoints, it is ungraded. Its purpose is to get you started early and give you feedback while your ideas are still taking shape. You are not committing to a question or dataset. Plenty of projects change direction after a first look at the data.
+
+Respond to the prompts below in a new Quarto document named `eda.qmd`. Write in full sentences, and include all the code you used to clean and summarize your data. 
+
+> [!IMPORTANT]
+> Put the data in your personal folder on Workbench _outside_ of this repo. Large files cannot be pushed to GitHub and this will help avoid those problems.
+
+## 1. Your question
+
+1. What environmental question are you curious about? State it in one sentence.
+I'm interested in how forest ownership models interact with natural disturbance to affect forest health/growth/carbon. For the sake of this exploratory question, I'm  going to examine how forest ownership influences forest density (measured in basal area). Throughout this project, I'd like to introduce various measures of disturbance, especially fire.
+
+2. Why does this question matter, and to whom? Who would make a different decision depending on the answer?
+It matters to land managemers and policy makers. Policy influences who owns American forests. Disincentivizing harmful ownership is a policy option. Conservation land managers also often inherit land that was previously privately owned and managed. Understanding the differences on those private lands can help management decisions.
+
+3. What do you already know about this topic? Name at least one source (e.g., a paper, report, or news article) that gives context for your question.
+The interactions between forest ownership and health are generally a hot topic, across a variety of ecosystems. In particular, forest ownership has changed, moving towards more financialized and investment forms of forest ownership.
+https://www.sciencedirect.com/science/article/pii/S0378112718303785
+https://www.sciencedirect.com/science/article/pii/S0378112706001691
+
+4. What is your **response** variable? What is the main **explanatory** variable you think influences it?
+My response variable is forest basal area per acre. The explanatory variable I'm investigating is forest ownership (that being said, I know it's not the only or often main influence, but it's an important one. Lots to control for!). I'm interested in how basal area differs (or doesn't across ownership), and also how it has changed, since my data set involves every five year resampling since 1999.
+
+> [!TIP]
+> A good question for this project is specific enough that you can imagine the figure that answers it. "How does climate change affect wildlife?" is too broad. "Has the timing of spring bird migration through California shifted over the past 30 years?" is something you can investigate.
+
+## 2. Your data
+
+1. What dataset(s) will you use to answer your question? Provide the source and a link.
+USFS Forest Inventory and Analysis Data Set
+https://research.fs.usda.gov/products/dataandtools/fia-datamart
+
+2. Who collected these data, how, and why? How might the way the data were collected affect what you can learn from them?
+Collected by the USFS using field crews. The intention is to provide detailed forest inventory across the whole country for natural resource and climate planning, and to track long term changes in forest composition and health. Because the data is spread out over such a wide area, there's a certain granularity to the data which can be a limiter. There's also privacy implications for data collected on private land, so the details of ownership and exact plot locations are less specific that I would like.
+
+3. What does one row in your data represent (e.g., one site, one year, one sample)? How many rows are there?
+Each row represents the data collected at one site in one year (sites are resampled every 5 years generally). There are 60,000 rows, representing data from 1999 to 2024
+
+4. Download the data and read it into R. Include the code for cleaning your data, or joining it if you have multiple sources.
+
+```{r}
+#setup
+library(tidyverse)
+set.seed(222)
+
+#read in data
+OregonFIA <- read.csv("/home/emcgill/eds222/OR_COND.csv")
+
+#there are a frankly obscene number of columns available, as well as many other tables that can be joined. Just grabbing a few right now but a lot more I can use later
+OregonFIA <- OregonFIA[ ,c("CN", "PLT_CN", "INVYR", "OWNCD", "OWNGRPCD", "BALIVE")]
+
+#ownership classes are numbers for now. Need to later join or create an ownership by name column. Making them characters instead of integers here for later analysis
+OregonFIA$OWNCD <- as.character(OregonFIA$OWNCD)
+```
+
+## 3. Numerical summaries
+
+1. Summarize your response and explanatory variables numerically (e.g., mean, median, standard deviation, range, counts per category).
+
+```{r}
+#summarize response variable
+summary(OregonFIA$BALIVE)
+sd(OregonFIA$BALIVE)
+
+#summarize explanatory variable
+count(OregonFIA, OWNCD)
+
+#owner class 11 is National Forest, 22 is BLM, 31 is state land, and 46 is privately owned land for major categories. Will figure out going in and naming later
+
+```
+
+2. How much data is missing? Is the missingness concentrated in particular places, times, or groups? What might cause it?
+
+First thing that stands out are a lot of NAs in the basal area data. There's a lot of plots with zero tree stems of note and no basal area. I will need to decide if I'm only analyzing forested plots or all plots (I am interested in deforestation potentially, so it may be important to count nonforested plots)
+
+Owner data isn't missing anywhere but it's not as granular as I would like. It would be nice if private ownership was broken down further (it is in non-public versions of this data set).
+
+
+3. Are there any values that seem implausible or surprising?
+
+The max value for basal area being 99,065 seems extremely implausible. May need to exclude some tail implausible data
+
+## 4. Graphical summaries
+
+1. Visualize the **distribution** of your response variable. Describe its shape (e.g., symmetric, skewed, bounded by zero).
+
+```{r}
+ggplot(OregonFIA, aes(BALIVE)) +
+    geom_histogram(binwidth = 10)+
+    xlim(0,1000)
+#Distribution of basal area, with outliers trimmed
+
+#am going to need to deal with outliers clearly, they make this hard to graph!
+```
+The response data (basal area) appears right skewed and bounded by 0 on the left. I will need to deal with right outliers and whether to consider NAs as 0s.
+
+2. Visualize the **relationship** between your response and explanatory variables. Describe what you see.
+
+```{r}
+ggplot(OregonFIA, aes(OWNCD, BALIVE)) +
+    geom_boxplot() +
+    ylim(0, 1000)
+#Basal area relationship to ownership class, visualized using boxplots. Outliers trimmed
+```
+
+There is a wide variation between different ownership classes and their corresponding distributions of basal area. The means vary, and the quantiles are tigther or further apart as well. Particularly note that 46 (private ownership) has a noticeably lower mean than some other classes (such as 21 NPS and 31 state owned land). The long upper tails of very high basal area plots are interesting too, and could be an interesting variable to study on their own.
+
+3. Make at least one more figure that shows something about your data you think is important (e.g., variation over space or time, differences between groups, a potential confounding variable).
+
+```{r}
+#going to graph BA over time to look at overall trends
+
+ggplot(OregonFIA, aes(INVYR, BALIVE)) +
+    geom_point() +
+    ylim(0,1000) +
+    stat_summary(
+        geom = "point",
+        fun = "mean",
+        col = "magenta",
+        size = 5
+    )
+
+#Basal area over years. Magenta points represent yearly mean. Outliers trimmed
+```
+
+There seems to be a slight upward trend in basal area over th eyears, that has gone back down in the last 5-ish years
+
+Every figure should have informative axis labels with units and a caption explaining what it shows.
+
+
+
+
+
+## 1. Your question and data
+
+1. State your question in one sentence. If it changed since your exploratory analysis, briefly explain how and why.
+How does forest ownership influence forest density in the state of Oregon?
+
+2. In one paragraph, give the context for your question: why it matters, to whom, and what is already known about it. Cite at least **two sources** (these can be scientific literature, news articles, government reports, or any other reputable source).
+A large portion of American forests are managed for timber and other forest products. Different models of forest ownership manage their land very differently (1). These differing management strategies have impacts on various metrics of forest structure and health (2, 3). There was major turnover in the ownership of private forestland in the United States around the turn of the 21st century, with financialized (investment) forms of ownership taking over from traditional timber management companies (4). Oregon, Maine, and the south were particularly affected by this ownership turnover. Understanding how novel financialized forms of ownership are affecting forest health, metrics, and disturbance regimes is crucial. Regional conservation plans depend on properly understanding the unconserved matrix and conservation organizations frequently purchase ex-timberland. Carbon credit programs make assumptions about forest density and behaviors that this question can challenge or validate. Policy makers can incentivize or disincetivize forms of forest ownership and management, and studies like this help them make more informed decisions.
+
+
+(1) https://www.sciencedirect.com/science/article/pii/S0378112706001691
+(2) https://www.sciencedirect.com/science/article/pii/S0378112718303785
+(3) https://doi.org/10.2307%2F2269599
+(4) https://doi.org/10.1093/jofore/fvab013
+
+
+3. Describe your data in a few sentences: the source, who collected it and how, what one row represents, and the response variable you're most interested in.
+I will use USFS Forest Inventory and Analysis (FIA) data. It is collected by the USFS using field crews. There's one plot per every 6,000 forested acres in the country in a semi grid. Plots are resampled every 5-10 years depending on location. Each row represents the data collected at one site in one year. There are 60,000 rows, representing data from 1999 to 2024. There are additional tables that can be joined onto the master table to introduce more variables. The response variable I'm measuring is basal area per acre, though I may look at other metrics like stems per acre as well.
+
+
+4. Include the one figure from your exploratory analysis (or create a new one) that best shows the relationship between your response and explanatory variables.
+
+![Plot Showing Basal Area Against Ownership Classes](/home/emcgill/eds222/BALIVE_OWNCD.png)
+
+## 2. Causal relationships
+
+1. Draw a directed acyclic graph (DAG) of the causal relationships you think connect your explanatory variable to your response. Include at least one other variable that affects your response, and at least one potential **confounder** (a variable that affects both your explanatory and response variables). You may draw it by hand and include a photo, or use a tool like `mermaid` (see below).
+```{mermaid}
+flowchart LR
+  X(Ownership) --> Y(Basal Area)
+  Z(Elevation) --> X
+  Z --> Y
+  A(Precipitation) --> Y
+  M(Fire) --> Y
+  X --> M
+```
+
+2. Explain each arrow in your DAG in one sentence. Why do you think that causal relationship exists?
+Ownership drives basal area through management choices
+Elevation relates to ownership, as federal lands like National Forests and National Parks tend to occupy the highest elevations, while private ownership tends to be at more productive mid slope or lower elevations.
+Elevation also drives basal area, since temperature and weather conditions afect tree growth.
+Precipitation similarly affects tree growth.
+Fire affects basal area by decreasing it.
+Ownership affects fire regimes and fire behavior (not super proven, but a hunch that I might try to get at)
+
+3. Which variables in your DAG are in your data? Which are not? How might the missing variables bias your results?
+
+Ownership and basal area are in the dataset. Fire is /sorta/ in the dataset, with a metric to mark if there's been recent fire and a little about its severity. But somewhat limited.
+
+Precipitation and elevation are not in the dataset. The plots have fuzzed lat-long coordinates to hide their location (fuzzed to somewhere within a mile of their true location). Climate and elevational data can be therefore overlaid with decent accuracy (FIA claims the R value between elevation of fuzzed point and true point is above R = 0.9 for example). But, there will be slight uncertainty in climate and elevational data.
+
+> [!TIP]
+> Recall the Simpson's paradox example from this homework: the relationship between distance to the freeway and soil lead changed substantially once we accounted for area. A DAG is how you anticipate problems like that _before_ fitting your model.
+
+> [!TIP]
+> [Mermaid](https://quarto.org/docs/authoring/diagrams.html) is a tool for making diagrams that you can use in Quarto to make DAGs. Here's an example of a DAG where $x_1$ and $x_2$ have causal effects on $y$, and $x_2$ has an effect on $x_1$. In this example, $x_2$ is a _confounder_ of the relationship between $x_1$ and $y$.
+
+```{mermaid}
+flowchart LR
+  x1 --> y
+  x2 --> x1
+  x2 --> y
+```
+
+## 3. Modeling considerations
+
+1. Describe which variables you intend to include as predictors, and explain why you will use them in your model. Use your DAG to justify which variables you include and which you leave out.
+I intend to include elevation and ownership as predictor variables. Elevation is a backdoor path (confounder) so we should include and control for it. I will not include precipitation since it's an external factor, unless I discover it's also interacting with ownership. Fire is a mediator, and whether I choose to include it or not depends on the exact question. As I've framed it in this document, I would not include it as I'm interested in the total affect of ownership, but if I'm curious to break down what part of ownerships affect is due to direct affect and what is due to fire, it could be interesting to include.
+
+2. What is the _type_ of your response variable? Is it continuous or discrete? If it's continuous, is it bounded on the lower or upper end, like a strictly positive variable (0, Inf) or a proportion (0, 1)? If it's discrete, is it counts or categories? The _type_ of your response variable will guide your modeling choices later, after we cover generalized linear models.
+My response variable is continous. It is bounded on the lower end at 0, and seems to extend up to the low thousands in this dataset.
+
+3. State your _scientific_ hypothesis in plain language. Then state the _statistical_ null and alternative hypotheses in terms of a specific predictor variable's coefficient in your model.
+
+Private forest ownership has a lower basal area than federal ownership like National Forests and National Parks.
+
+$H_0$: There is no difference in basal area between ownerships.
+
+$H_A$: There is a difference in basal area between ownerships.
+
+## 4. Questions for feedback
+
+What part of your analysis are you least sure about? What specific feedback would help you most?
+
+I think I need an ANOVA really for this analysis (spoiler for next week) because I'm comparing differences not between two groups but between many (at the very least I'll probably cluster FIA ownership categories into 3-4 groupings rather than keeping all of theirs.)
+
+I'm curious any ideas about other variables I should be controlling for that drive basal area! IE forest type, vegetation type (FIA does mark if plots are entirely forested or partially). They seem important to basal area,but not necessarily confounders with arrows pointing to basal area and ownership. Should we include important driver variables of the response that aren't confounders? I think not? Struggling a little with that question as I write this Friday night.
