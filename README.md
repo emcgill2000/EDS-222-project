@@ -1,2 +1,29 @@
-# EDS-222-project
-EDS222 final project exploring the relationship between landownership, fire, and forest structure in Oregon
+# EDS 222 final project: impacts of financialized timberland ownership on forest fire and density in Oregon
+
+## Purpose
+This repository contains all relevant data and code for my final project for EDS 222, Fall 2026. This projecte examines the impacts of financialized timberland ownership in Oregon.
+
+## Contents
+
+The repository's data strucure is as follows
+
+    ├── README.md
+    ├── _quarto.yml # tells Quarto to render your blog post into docs/
+    ├── data/       # raw input data and metadata
+    ├── docs/       # rendered blog post
+    ├── figs/       # project final and intermediate figures
+    ├── output/     # cleaned data and other intermediate files
+    ├── R/          # R scripts with function definitions
+    └── reports/    # Contains final .qmd document
+        └── blog-post.qmd
+
+## Data Access
+
+Raw data used in this project is in the data/ directory. Raw data were downloaded directly from the USFS's FIA Datamart at https://research.fs.usda.gov/products/dataandtools/fia-datamart for the entire state of Oregon, for the entire timespan of FIA.
+
+## Authorship
+
+All project contributions by Elijah McGill
+
+https://research.fs.usda.gov/products/dataandtools/fia-datamart
+
