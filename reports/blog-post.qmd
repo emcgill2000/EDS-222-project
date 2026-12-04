@@ -1,2 +1,40 @@
-# Financialization of Oregon Timberland and Its Effect on Forest Structure and Wild Fire
+# Financialization of Oregon Timberland and Its Effect on Forest Structure
+
+
+## Background
+
+
+## Data Source
+The data used in this project is taken from the USFS's FIA program. The FIA program collects nationwide 
+
+## DAG and Hypotheses
+
+```{mermaid}
+flowchart LR
+  X(Ownership) --> Y(Basal Area)
+  Z(Elevation) --> X
+  Z --> Y
+  A(Precipitation) --> Y
+  M(Fire) --> Y
+  X --> M
+```
+
+
+
+## Model Selection
+
+
+
+
+
+
+## Model
+
+
+## Intepretation
+
+
+## Further Questions and Future Directions
+
+
 
