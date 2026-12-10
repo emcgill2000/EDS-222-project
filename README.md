@@ -18,9 +18,9 @@ The repository's data strucure is as follows
     ├── docs/          # rendered blog post
     ├── figs/          # project final and intermediate figures
     ├── output/        # cleaned data and other intermediate files
-    ├── scratch/       # R scratchpad and other work
     └── reports/       # Contains .qmd document to make final blog post
         └── blog-post.qmd
+    └── scratch/       # R scratchpad and other work
 
 ## Data Access
 

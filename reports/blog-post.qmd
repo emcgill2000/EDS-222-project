@@ -1,13 +1,17 @@
-# Financialization of Oregon Timberland and Its Effect on Forest Structure
+# Financialization of Oregon Timberland and Its Effect on Forest Density
 
 
 ## Background
 
 
 ## Data Source
-The data used in this project is taken from the USFS's FIA program. The FIA program collects nationwide 
+The data used in this project is taken from the USFS's Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at:
+https://research.fs.usda.gov/products/dataandtools/fia-datamart
 
-## DAG and Hypotheses
+The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure 
+https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi
+
+## DAG and Variable Selection
 
 ```{mermaid}
 flowchart LR
@@ -15,17 +19,20 @@ flowchart LR
   Z(Elevation) --> X
   Z --> Y
   A(Precipitation) --> Y
+  B(Temperature) --> Y
   M(Fire) --> Y
   X --> M
+  Z -.-> A
+  Z -.-> B
 ```
-
 
 
 ## Model Selection
 
+The response variable we are considering, basal area, is continous. Therefore a linear model is reasonable. 
 
 
-
+## Hypotheses
 
 
 ## Model
@@ -36,5 +43,9 @@ flowchart LR
 
 ## Further Questions and Future Directions
 
+Basal area is only a very basic measure of forest structure and health. Generally, in a context like Oregon higher basal area is more desirable and closer to the natural state.
 
+# Feedback
 
+1. I'm interested in what model assumptions I should be checking for a linear model with a continuous response and categorical predictor
+2. In my DAG, precipitation and temperature and are major influences on Basal area, but unrelated to the predictor variable I'm using, Ownership. The only possible pathway, indicated by dotted arrows in my DAG, is that elevation influences Ownership, and also influences precipitation and temperature. If I'm already controlling for elevation in my calculations, that means that possible door should be closed right? Joining temp and precip onto FIA is frankly not something I want to do in the scope of this project
