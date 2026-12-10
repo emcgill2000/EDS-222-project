@@ -17,7 +17,7 @@ The current FIA user guide (as of the time of this project) is found here, and p
 %%| label: fig-DAG
 %%| fig-cap: "A Directed Acyclic Graph (DAG) of relevant variables"
 flowchart LR
-  X(Ownership) --> Y(Basal Area)
+  X[Ownership] --> Y[Basal Area]
   Z(Elevation) --> X
   Z --> Y
   A(Precipitation) --> Y
