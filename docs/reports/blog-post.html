@@ -40,6 +40,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="blog-post_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="blog-post_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="blog-post_files/libs/bootstrap/bootstrap-9dd7721550c253e6efb7c8fb0926b766.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="blog-post_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script src="blog-post_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link href="blog-post_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -53,8 +56,64 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="financialization-of-oregon-timberland-and-its-effect-on-forest-structure-and-wild-fire" class="level1">
-<h1>Financialization of Oregon Timberland and Its Effect on Forest Structure and Wild Fire</h1>
+<section id="financialization-of-oregon-timberland-and-its-effect-on-forest-density" class="level1">
+<h1>Financialization of Oregon Timberland and Its Effect on Forest Density</h1>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+</section>
+<section id="data-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
+<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at: https://research.fs.usda.gov/products/dataandtools/fia-datamart</p>
+<p>The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi</p>
+</section>
+<section id="dag-and-variable-selection" class="level2">
+<h2 class="anchored" data-anchor-id="dag-and-variable-selection">DAG and Variable Selection</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  X(Ownership) --&gt; Y(Basal Area)
+  Z(Elevation) --&gt; X
+  Z --&gt; Y
+  A(Precipitation) --&gt; Y
+  B(Temperature) --&gt; Y
+  M(Fire) --&gt; Y
+  X --&gt; M
+  Z -.-&gt; A
+  Z -.-&gt; B
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="model-selection" class="level2">
+<h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
+<p>The response variable we are considering, basal area, is continous. Therefore a linear model is reasonable.</p>
+</section>
+<section id="hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="hypotheses">Hypotheses</h2>
+</section>
+<section id="model" class="level2">
+<h2 class="anchored" data-anchor-id="model">Model</h2>
+</section>
+<section id="intepretation" class="level2">
+<h2 class="anchored" data-anchor-id="intepretation">Intepretation</h2>
+</section>
+<section id="further-questions-and-future-directions" class="level2">
+<h2 class="anchored" data-anchor-id="further-questions-and-future-directions">Further Questions and Future Directions</h2>
+<p>Basal area is only a very basic measure of forest structure and health. Generally, in a context like Oregon higher basal area is more desirable and closer to the natural state.</p>
+</section>
+</section>
+<section id="feedback" class="level1">
+<h1>Feedback</h1>
+<ol type="1">
+<li>I’m interested in what model assumptions I should be checking for a linear model with a continuous response and categorical predictor</li>
+<li>In my DAG, precipitation and temperature and are major influences on Basal area, but unrelated to the predictor variable I’m using, Ownership. The only possible pathway, indicated by dotted arrows in my DAG, is that elevation influences Ownership, and also influences precipitation and temperature. If I’m already controlling for elevation in my calculations, that means that possible door should be closed right? Joining temp and precip onto FIA is frankly not something I want to do in the scope of this project</li>
+</ol>
 </section>
 
 </main>
