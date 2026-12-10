@@ -6,14 +6,16 @@
 
 ## Data Source
 The data used in this project is taken from the USFS's Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at:
-https://research.fs.usda.gov/products/dataandtools/fia-datamart
+<https://research.fs.usda.gov/products/dataandtools/fia-datamart>
 
 The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure 
-https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi
+<https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi>
 
 ## DAG and Variable Selection
 
 ```{mermaid}
+%%| label: fig-DAG
+%%| fig-cap: "A Directed Acyclic Graph (DAG) of relevant variables"
 flowchart LR
   X(Ownership) --> Y(Basal Area)
   Z(Elevation) --> X
