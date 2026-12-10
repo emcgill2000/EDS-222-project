@@ -63,17 +63,18 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
-<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at: https://research.fs.usda.gov/products/dataandtools/fia-datamart</p>
-<p>The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi</p>
+<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at: <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart" class="uri">https://research.fs.usda.gov/products/dataandtools/fia-datamart</a></p>
+<p>The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="uri">https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi</a></p>
 </section>
 <section id="dag-and-variable-selection" class="level2">
 <h2 class="anchored" data-anchor-id="dag-and-variable-selection">DAG and Variable Selection</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
+<div id="fig-DAG" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-DAG-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart LR
+<pre class="mermaid mermaid-js" data-label="fig-DAG">flowchart LR
   X(Ownership) --&gt; Y(Basal Area)
   Z(Elevation) --&gt; X
   Z --&gt; Y
@@ -85,7 +86,11 @@ ul.task-list li input[type="checkbox"] {
   Z -.-&gt; B
 </pre>
 </div>
-<p></p></figure><p></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-DAG-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A Directed Acyclic Graph (DAG) of relevant variables
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
