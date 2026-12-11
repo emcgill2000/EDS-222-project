@@ -5,11 +5,20 @@
 
 
 ## Data Source
-The data used in this project is taken from the USFS's Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at:
+The data used in this project is taken from the USFS's Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot per every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing both a snapshot of American forests, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at:
 <https://research.fs.usda.gov/products/dataandtools/fia-datamart>
 
-The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure 
+The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure :
 <https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi>
+
+FIA's biggest limitation is its congressionally mandated concern for the privacy of private owners and secrey of plot locations. All forms of private ownership are grouped together. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, it can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.
+
+Raw FIA data were wrangled and cleaned prior to use in this blog post (see "1_clean_data.R" for the code). The COND and PLOT tables were joined, and only relevant variables were kept. 
+
+I trimmed the data by a number of criteria. Only fully forested plots were included (partially forested plots would affect basal area calculations). Basal area NAs were removed, since plots with basal area 0 recorded in the data, and NAs indicate some other irregularity. I trimmed unrealistic outliers with basal areas > 1500 square feet/acre from the dataset. The highest recorded basal area on the planet is 1415 square feet/acre in old growth redwood forests, meaning values above that are highly likely to be errors. <https://doi.org/10.1007/s11258-005-2322-8>. Finally, REIT/TIMO ownership is mostly concentrated in the Coast Range and the Cascades. I trimmed the dataset to only include plots west of 121 degrees West longitude, to only include western Oregon forests with high REIT/TIMO ownership.
+
+FIAs own ownership classifications are numbers, and somewhat unhelpful. For this study, I grouped FIA ownership codes into functional groups. Codes 11-13 became "USFS", 21-23 became "Department of the Interior (DOI)"", 31 became "State", 24, 25, 32, and 33 became "Other" (by far the smallest category), and 46 represents all "Private" ownership. See the FIA user manual linked above for more specific definitions of these categories.
+
 
 ## DAG and Variable Selection
 
@@ -28,10 +37,37 @@ flowchart LR
   Z -.-> B
 ```
 
+@fig-DAG shows the variables this project is considering. Our two variables of interest are in square boxes: ownership, the independent variable, and basal area, the dependent variable. Fire is a potential mediator, but since I am interested in total effect I will exclude it. Elevation is a confounder. It acts directly and indirectly on basal area, and also influences ownership type. As seen in @fig-Elevation, USFS plots tend towards much higher elevation than other ownership types, and private ownership has the largest number of plots at low elevation. Therefore, I will include elevation as a confounder to close the statistical back door.
+
+Precipitation and temperature are the two biggest question mark variables. They are in general the two largest drivers of forest productivity, biomass, and basal area. However, there are a few reasons why I have decided to not include them in this analysis. First, in a state like Oregon with highly varying elevation, temperature and precipitation are both themselves mostly driven by elevation. Since elevation is already being included in the model, including temperature and precipitation is potentially redundant. Second, FIA does not provide temperature and precipitation data for its plots. Overlaying the plots onto a dataset like PRISM to derive temperature averages is certainly doable. However, with the location fuzzing and coordinate swapping anonymization that FIA uses, this would introduce new sources of noise. Since elevation is already likely capturing much of this dynamic, and would close the backdoor pathway that first passes through elevation and then preciptation/temperature, I have chosen to just include elevation and not introduce a new source of error.
+
+```{r}
+#setup
+library(tidyverse)
+set.seed(222)
+
+#read in cleaned data
+OregonFIA <- read.csv("output/CleanOregonFIA.csv")
+```
+
+```{r}
+#| label: fig-Elevation
+#| fig-cap: "Elevation of plots of different ownership types"
+
+#show relationship between elevation and ownership
+ggplot(OregonFIA, aes(x = ELEV, fill = Ownership)) +
+  geom_histogram() +
+  scale_x_continuous(n.breaks = 3) +
+  facet_wrap(~Ownership) +
+  xlab("Elevation (feet)") +
+  ylab("Count")
+```
 
 ## Model Selection
 
-The response variable we are considering, basal area, is continous. Therefore a linear model is reasonable. 
+The response variable I am measuring, basal area, is continous. Therefore a linear model is reasonable.
+
+Check distribution of BALIVE
 
 
 ## Hypotheses

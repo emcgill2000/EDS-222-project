@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -63,8 +98,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
-<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot located for every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing information about the status of American forests both at a snapshot in time, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at: <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart" class="uri">https://research.fs.usda.gov/products/dataandtools/fia-datamart</a></p>
-<p>The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="uri">https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi</a></p>
+<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot per every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing both a snapshot of American forests, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at: <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart" class="uri">https://research.fs.usda.gov/products/dataandtools/fia-datamart</a></p>
+<p>The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure : <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="uri">https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi</a></p>
+<p>FIA’s biggest limitation is its congressionally mandated concern for the privacy of private owners and secrey of plot locations. All forms of private ownership are grouped together. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, it can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.</p>
+<p>Raw FIA data were wrangled and cleaned prior to use in this blog post (see “1_clean_data.R” for the code). The COND and PLOT tables were joined, and only relevant variables were kept.</p>
+<p>I trimmed the data by a number of criteria. Only fully forested plots were included (partially forested plots would affect basal area calculations). Basal area NAs were removed, since plots with basal area 0 recorded in the data, and NAs indicate some other irregularity. I trimmed unrealistic outliers with basal areas &gt; 1500 square feet/acre from the dataset. The highest recorded basal area on the planet is 1415 square feet/acre in old growth redwood forests, meaning values above that are highly likely to be errors. <a href="https://doi.org/10.1007/s11258-005-2322-8" class="uri">https://doi.org/10.1007/s11258-005-2322-8</a>. Finally, REIT/TIMO ownership is mostly concentrated in the Coast Range and the Cascades. I trimmed the dataset to only include plots west of 121 degrees West longitude, to only include western Oregon forests with high REIT/TIMO ownership.</p>
+<p>FIAs own ownership classifications are numbers, and somewhat unhelpful. For this study, I grouped FIA ownership codes into functional groups. Codes 11-13 became “USFS”, 21-23 became “Department of the Interior (DOI)”“, 31 became”State”, 24, 25, 32, and 33 became “Other” (by far the smallest category), and 46 represents all “Private” ownership. See the FIA user manual linked above for more specific definitions of these categories.</p>
 </section>
 <section id="dag-and-variable-selection" class="level2">
 <h2 class="anchored" data-anchor-id="dag-and-variable-selection">DAG and Variable Selection</h2>
@@ -94,10 +133,57 @@ Figure&nbsp;1: A Directed Acyclic Graph (DAG) of relevant variables
 </div>
 </div>
 </div>
+<p><a href="#fig-DAG" class="quarto-xref">Figure&nbsp;1</a> shows the variables this project is considering. Our two variables of interest are in square boxes: ownership, the independent variable, and basal area, the dependent variable. Fire is a potential mediator, but since I am interested in total effect I will exclude it. Elevation is a confounder. It acts directly and indirectly on basal area, and also influences ownership type. As seen in <a href="#fig-Elevation" class="quarto-xref">Figure&nbsp;2</a>, USFS plots tend towards much higher elevation than other ownership types, and private ownership has the largest number of plots at low elevation. Therefore, I will include elevation as a confounder to close the statistical back door.</p>
+<p>Precipitation and temperature are the two biggest question mark variables. They are in general the two largest drivers of forest productivity, biomass, and basal area. However, there are a few reasons why I have decided to not include them in this analysis. First, in a state like Oregon with highly varying elevation, temperature and precipitation are both themselves mostly driven by elevation. Since elevation is already being included in the model, including temperature and precipitation is potentially redundant. Second, FIA does not provide temperature and precipitation data for its plots. Overlaying the plots onto a dataset like PRISM to derive temperature averages is certainly doable. However, with the location fuzzing and coordinate swapping anonymization that FIA uses, this would introduce new sources of noise. Since elevation is already likely capturing much of this dynamic, and would close the backdoor pathway that first passes through elevation and then preciptation/temperature, I have chosen to just include elevation and not introduce a new source of error.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#setup</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#read in cleaned data</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>OregonFIA <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/CleanOregonFIA.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#show relationship between elevation and ownership</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(OregonFIA, <span class="fu">aes</span>(<span class="at">x =</span> ELEV, <span class="at">fill =</span> Ownership)) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Ownership) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"Elevation (feet)"</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-Elevation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Elevation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="blog-post_files/figure-html/fig-Elevation-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Elevation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Elevation of plots of different ownership types
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="model-selection" class="level2">
 <h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
-<p>The response variable we are considering, basal area, is continous. Therefore a linear model is reasonable.</p>
+<p>The response variable I am measuring, basal area, is continous. Therefore a linear model is reasonable.</p>
+<p>Check distribution of BALIVE</p>
 </section>
 <section id="hypotheses" class="level2">
 <h2 class="anchored" data-anchor-id="hypotheses">Hypotheses</h2>
