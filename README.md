@@ -16,7 +16,6 @@ The repository's data strucure is as follows
     ├── _quarto.yml    # tells Quarto to render the blog post into docs
     ├── data/          # raw input data and metadata
     ├── docs/          # rendered blog post
-    ├── figs/          # project final and intermediate figures
     ├── output/        # cleaned data and other intermediate files
     └── reports/       # Contains .qmd document to make final blog post
         └── blog-post.qmd
@@ -32,5 +31,17 @@ All project contributions by Elijah McGill
 
 ## References
 
-https://research.fs.usda.gov/products/dataandtools/fia-datamart
+#### Data
+<https://research.fs.usda.gov/products/dataandtools/fia-datamart>
+<https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi>
+
+#### Works Cited
+(1) <https://doi.org/10.1016/j.foreco.2006.03.009>
+(2) <https://doi.org/10.1016/j.foreco.2018.04.012>
+(3) <https://doi.org/10.2307%2F2269599>
+(4) <https://doi.org/10.1093/jofore/fvab013>
+(5) <https://doi.org/10.5849/jof.12-015>
+(6) <https://doi.org/10.1093/jofore/fvab013>
+(7) <https://doi.org/10.5849/forsci.10-041>
+(8) <https://coastrange.org/challenging-wall-street-forestry/ownership/>
 
