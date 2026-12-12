@@ -25,9 +25,11 @@ The data used in this project is taken from the USFS's Forest Inventory and Anal
 
 <https://research.fs.usda.gov/products/dataandtools/fia-datamart>
 
+
 The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure:
 
 <https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi>
+
 
 FIA's biggest limitation is its congressionally mandated concern for the privacy of private owners and secrecy of plot locations. All forms of private ownership are grouped together, from small family owners to corporate giants like Weyerhaeuser. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, the data can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.
 
@@ -120,7 +122,7 @@ $$
 log(\mu) = \beta_0 + \beta_1 \times \text{Other} + \beta_2 \times \text{Private} + \beta_3 \times \text{State} + \beta_4 \times \text{USFS} + \beta_5 \times \text{ELEV}
 $$
 
-The Tweedie model I am using is essentially a compound Poisson-Gammma distribution. The simple version is that at each point it sums N Gamma distributions, where N is Poisson distributed. So, when N = 0, the variable is 0, and when N `!=` 0, it is approximately Gamma distributed. The math from the Tweedie parameters defined above to the Gamma and Poisson is complex and I won't get into here.
+The Tweedie model I am using is essentially a compound Poisson-Gammma distribution. The simple version is that at each point it sums N Gamma distributions, where N is Poisson distributed. So, when N = 0, the variable is 0, and when N ≠ 0, it is approximately Gamma distributed. The math from the Tweedie parameters defined above to the Gamma and Poisson is complex and I won't get into here.
 
 ## Hypotheses
 
@@ -129,14 +131,14 @@ My hypothesis is that private forest ownership (of which a major portion is TIMO
 $H_0$: There is no difference in basal area between private ownership and reference (DOI). $\beta_2$ = 0
 
 $H_A$: There is a difference in basal area between private ownership and the reference.
-$\beta_2$ `!=` 0
+$\beta_2$ ≠ 0
 
 ## Model
 
 I will fit a Tweedie model with basal area as the response, and ownership (as a series of dummy variables) and elevation as the predictors.
 
 First, I need to find the optimal power variance parameter (p) to pass into the glm
-```{r best-p}
+```{r best-p, message = FALSE}
 library(tweedie)
 library(statmod)
 
@@ -249,7 +251,7 @@ Now we can plot the mean and confidence interval for each ownership, so we can e
 
 ggplot(own_val, aes(x = Owner, y = own_means, color = Owner)) +
   geom_pointrange(aes(ymin = `2.5 %`, ymax = `97.5 %`)) +
-  ylab("Basal Area (square feet/acre)")
+  ylab("Basal Area (square feet / acre)")
 ```
 
 As we can see in @fig-Ownership-values, DOI and USFS owned land have significantly higher basal areas than other ownership types. Private ownership has the lowest mean value, though its confidence interval overlaps with that of Other. State owned land sits somewhere in the middle.

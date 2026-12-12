@@ -283,13 +283,13 @@ Note
 <p><span class="math display">\[
 log(\mu) = \beta_0 + \beta_1 \times \text{Other} + \beta_2 \times \text{Private} + \beta_3 \times \text{State} + \beta_4 \times \text{USFS} + \beta_5 \times \text{ELEV}
 \]</span></p>
-<p>The Tweedie model I am using is essentially a compound Poisson-Gammma distribution. The simple version is that at each point it sums N Gamma distributions, where N is Poisson distributed. So, when N = 0, the variable is 0, and when N <code>!=</code> 0, it is approximately Gamma distributed. The math from the Tweedie parameters defined above to the Gamma and Poisson is complex and I won’t get into here.</p>
+<p>The Tweedie model I am using is essentially a compound Poisson-Gammma distribution. The simple version is that at each point it sums N Gamma distributions, where N is Poisson distributed. So, when N = 0, the variable is 0, and when N ≠ 0, it is approximately Gamma distributed. The math from the Tweedie parameters defined above to the Gamma and Poisson is complex and I won’t get into here.</p>
 </section>
 <section id="hypotheses" class="level2">
 <h2 class="anchored" data-anchor-id="hypotheses">Hypotheses</h2>
 <p>My hypothesis is that private forest ownership (of which a major portion is TIMO/REIT ownership) will have lower basal area measured in square feet/acre than the reference ownership type, DOI.</p>
 <p><span class="math inline">\(H_0\)</span>: There is no difference in basal area between private ownership and reference (DOI). <span class="math inline">\(\beta_2\)</span> = 0</p>
-<p><span class="math inline">\(H_A\)</span>: There is a difference in basal area between private ownership and the reference. <span class="math inline">\(\beta_2\)</span> <code>!=</code> 0</p>
+<p><span class="math inline">\(H_A\)</span>: There is a difference in basal area between private ownership and the reference. <span class="math inline">\(\beta_2\)</span> ≠ 0</p>
 </section>
 <section id="model" class="level2">
 <h2 class="anchored" data-anchor-id="model">Model</h2>
@@ -506,7 +506,7 @@ Note
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(own_val, <span class="fu">aes</span>(<span class="at">x =</span> Owner, <span class="at">y =</span> own_means, <span class="at">color =</span> Owner)) <span class="sc">+</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="at">ymax =</span> <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Basal Area (square feet/acre)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Basal Area (square feet / acre)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-Ownership-values" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
