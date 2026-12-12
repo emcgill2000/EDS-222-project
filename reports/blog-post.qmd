@@ -1,21 +1,39 @@
 # Financialization of Oregon Timberland and Its Effect on Forest Density
-
+#### Elijah McGill for EDS 222
 
 ## Background
-A significan
+A significant portion of American forest land is privately owned.
+
+
+A large portion of American forest land is privately owned and managed for timber and other forest products. Privately owned timberland matters for conservation both because of the large acreage under private ownership, and its relationship with adjacent conservation owned land. Who owns this private timberland is important, because different models of forest ownership manage their land very differently (1). These differing management strategies have impacts on various metrics of forest structure and health (2, 3). There was major turnover in the ownership of private forestland in the United States around the turn of the 21st century, with financialized (investment) forms of ownership, known as Timber Investment Trust Organizations (TIMOs) and Real Estate Investment Trusts (REITs) taking over from traditional timber management companies due to changes in the tax code (4). Oregon, Maine, and the south were particularly affected by this ownership turnover. Understanding how these novel financialized forms of ownership are affecting forest health, metrics, and disturbance regimes is crucial for American conservation. Regional conservation plans depend on properly understanding the unconserved matrix and conservation organizations frequently purchase ex-timberland. Carbon credit programs make assumptions about forest density and behaviors that this question can challenge or validate. Policy makers can incentivize or disincetivize forms of forest ownership and management.
+
+Research on the impacts of financialized forest ownership can help answer these questions and improve conservation efforts in the impacted regions. Studies on REITs/TIMOS have mostly focused on Maine/New England and the South (1, 4-7). Oregon is the western state with the largest TIMO/REIT presence and is understudied. One of the difficulties with studying the impacts of TIMOs/REITs is opaqueness of ownership. In Oregon, the Oregon Coast Range Association has done the hard work of creating detailed maps of all TIMO/REIT ownership in the western part of the state in 2020 (8). This makes Oregon a ripe location for future research on the impacts of TIMOs/REITs, especially their impacts on western phenomena like forest fire.
+
+This project provides a baseline for the impacts of financialized forest ownership in Oregon. I use Forest Inventory and Analysis (FIA) data to quantify how basal area on privately owned forest  compares to basal area of other ownership types in western Oregon. FIA data only provides ownership to category "Private", but TIMOs and REITs make up 62% of private timberland in Western Oregon (8). Therefore, a study of private timberland's effect on basal area should capture much of the effect of TIMOs and REITs.
+
+
+(1) <https://doi.org/10.1016/j.foreco.2006.03.009>
+(2) <https://doi.org/10.1016/j.foreco.2018.04.012>
+(3) <https://doi.org/10.2307%2F2269599>
+(4) <https://doi.org/10.1093/jofore/fvab013>
+(5) <https://doi.org/10.5849/jof.12-015>
+(6) <https://doi.org/10.1093/jofore/fvab013>
+(7) <https://doi.org/10.5849/forsci.10-041>
+(8) <https://coastrange.org/challenging-wall-street-forestry/ownership/>
+
 
 ## Data Source
-The data used in this project is taken from the USFS's Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot per every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing both a snapshot of American forests, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at:
+The data used in this project is taken from the USFS's Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot per every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing both a snapshot of American forests, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the PLOT and CONDITION tables for Oregon, downloaded from the FIA datamart, found at:
 <https://research.fs.usda.gov/products/dataandtools/fia-datamart>
 
 The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure :
 <https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi>
 
-FIA's biggest limitation is its congressionally mandated concern for the privacy of private owners and secrey of plot locations. All forms of private ownership are grouped together. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, it can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.
+FIA's biggest limitation is its congressionally mandated concern for the privacy of private owners and secrecy of plot locations. All forms of private ownership are grouped together, from small family owners to corporate giants like Weyerhauser. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, the data can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.
 
 Raw FIA data were wrangled and cleaned prior to use in this blog post (see "1_clean_data.R" for the code). The COND and PLOT tables were joined, and only relevant variables were kept. 
 
-I trimmed the data by a number of criteria. Only fully forested plots were included (partially forested plots would affect basal area calculations). Basal area NAs were removed, since plots with basal area 0 recorded in the data, and NAs indicate some other irregularity. I trimmed unrealistic outliers with basal areas > 1500 square feet/acre from the dataset. The highest recorded basal area on the planet is 1415 square feet/acre in old growth redwood forests, meaning values above that are highly likely to be errors. <https://doi.org/10.1007/s11258-005-2322-8>. Finally, REIT/TIMO ownership is mostly concentrated in the Coast Range and the Cascades. I trimmed the dataset to only include plots west of 121 degrees West longitude, to only include western Oregon forests with high REIT/TIMO ownership.
+I trimmed the data by a number of criteria. Only fully forested plots were included (partially forested plots would affect basal area calculations). Basal area NAs were removed, since plots with basal area 0 are recorded in the data, and NAs indicate some other irregularity. I trimmed unrealistic outliers with basal areas > 1500 square feet/acre from the dataset. The highest recorded basal area on the planet is 1415 square feet/acre in old growth redwood forests, meaning values above that are highly likely to be errors. <https://doi.org/10.1007/s11258-005-2322-8>. Finally, REIT/TIMO ownership is mostly concentrated in the Coast Range and the Cascades. I trimmed the dataset to only include plots west of 121 degrees West longitude, limiting the analysis to western Oregon forests with high REIT/TIMO ownership.
 
 FIAs own ownership classifications are numbers, and somewhat unhelpful. For this study, I grouped FIA ownership codes into functional groups. Codes 11-13 became "USFS", 21-23 became "Department of the Interior (DOI)"", 31 became "State", 24, 25, 32, and 33 became "Other" (by far the smallest category), and 46 represents all "Private" ownership. See the FIA user manual linked above for more specific definitions of these categories.
 
@@ -41,15 +59,18 @@ flowchart LR
 
 Precipitation and temperature are the two biggest question mark variables. They are in general the two largest drivers of forest productivity, biomass, and basal area. However, there are a few reasons why I have decided to not include them in this analysis. First, in a state like Oregon with highly varying elevation, temperature and precipitation are both themselves mostly driven by elevation. Since elevation is already being included in the model, including temperature and precipitation is potentially redundant and collinear. Second, FIA does not provide temperature and precipitation data for its plots. Overlaying the plots onto a dataset like PRISM to derive temperature averages is certainly doable. However, with the location fuzzing and coordinate swapping anonymization that FIA uses, this would introduce new sources of noise. Since elevation is already likely capturing much of this dynamic, I want to avoid multicollinearity. I have chosen to only include elevation and not introduce a new source of error.
 
-```{r setup}
+```{r setup, message=FALSE}
 library(tidyverse)
 set.seed(222)
 
 #read in cleaned data
 OregonFIA <- read.csv("output/CleanOregonFIA.csv")
+
+head(OregonFIA)
+count(OregonFIA)
 ```
 
-```{r}
+```{r, message=FALSE}
 #| label: fig-Elevation
 #| fig-cap: "Elevation of plots of different ownership types"
 
@@ -152,7 +173,7 @@ qqline(residual_q)
 
 ```{r fitted-plot}
 #| label: fig-Homoscedasticity
-#| fig-cap: "Checking Homescedasticity and Linearity"
+#| fig-cap: "Checking Homoscedasticity and Linearity"
 
 # check homoscedasticity & linearity (look for a random cloud around 0)
 plot(fitted(ownership_glm), residual_q,
@@ -185,10 +206,10 @@ exp_coef
 exp_confint
 ```
 
-Looking at the summary, all $\beta$ are significant in this model (though the USFS dummy variable is only barely significant, with p = 0.0463). Every ownership category is significantly different from DOI. We reject the $H_0$: $\beta_2$ = 0 and conclude that there is evidence that private ownership has lower basal area than DOI ownership when elevation is held constant.
+Looking at the summary, all $\beta$ are significant in this model (though the USFS dummy variable is only barely significant, with p = 0.0463). Every ownership category is significantly different from DOI. We reject the null hypothesis $H_0$: $\beta_2$ = 0 and conclude that there is evidence that private ownership has lower basal area than DOI ownership when elevation is held constant.
 
 ::: {.callout-note}
-While elevation is not our variable of interest, a quick intepretation of its coefficient. Exponentiated, the variable for elevation is 0.9998906. This means that for every foot increase in elevation, the expected basal area is 99.98906% of the foot below. This may not seem like much, but for each 1,000 feet in elevation gain, it's approximately a 10% decrease in basal area. Considering that forests range up to 8,000 feet in Oregon, this makes sense.
+While elevation is not our variable of interest, a quick intepretation of its coefficient. Exponentiated, the variable for elevation is 0.9998906. This means that for every foot increase in elevation, the expected basal area is 99.98906% of the foot below. This may not seem like much, but for each 1,000 feet in elevation gain, it's approximately a 10% decrease in basal area. Considering that forests range up to 8,000 feet in Oregon, a treeline forest would have approximately 42% the expected basal area of a sea level forest. While that's a bit high, it's a reasonable value, and if we recall @fig-Normality, it's at the upper extremes that our model breaksdown.
 :::
 
 Since the model is in log space, we must exponentiate the $\beta$ attached to each ownership dummy variable to contextualize it. Exponentiated, each ownership $\beta$ is the multiplicative relationship to the intercept (DOI ownership), holding elevation constant. Eg OwnershipPrivate exponentiated is 0.5465551, which means its expected value is ~55% of DOI's value. 
@@ -205,7 +226,7 @@ own_means[1] <- intercept
 names(own_means)[1] <- "OwnershipDOI"
 
 #cleanup confidence intervals as tibble
-own_confint <- as.tibble(exp_confint, rownames = "Owner")[-6, ]
+own_confint <- as_tibble(exp_confint, rownames = "Owner")[-6, ]
 own_confint$Owner[1] <- "OwnershipDOI"
 
 #multiply exponentiated confidence intervals by DOI mean
@@ -220,7 +241,7 @@ own_val <- mutate(own_val, Owner = str_remove(Owner, fixed("Ownership")))
 own_val
 ```
 
-Then we plot the mean and confidence interval for each ownership, so we can get an easily understandbale reference of how ownerships compare.
+Now we can plot the mean and confidence interval for each ownership, so we can easily reference ownerships against each other.
 
 ```{r plot-ownership}
 #| label: fig-Ownership-values
@@ -233,8 +254,14 @@ ggplot(own_val, aes(x = Owner, y = own_means, color = Owner)) +
 
 As we can see in @fig-Ownership-values, DOI and USFS owned land have significnatly higher basal areas than other ownership types. Private ownership has the lowest mean value, though its confidence interval overlaps with that of Other. State owned land sits somewhere in the middle.
 
-## Discussion
+## Discussion and Limitations
 
-Due to the limitations of FIA, what I have shown in this blog is that private land has a lower basal area than other ownership types. Due to TIMO/REIT making up most of private forestland in the study region, this likely means that TIMO/REIT land has a lower basal area than other ownership types as well, but we have not directly tested it.
+While this analysis has clearly shown the difference in basal area between private and public ownership, there are some important limitations to discuss and contextualize the results.
 
-Basal area is only a very basic measure of forest structure and health. Generally, in a context like Oregon, higher basal area is more desirable and closer to the natural state. However, there might be some forest types where more basal area does not strictly equal better.
+Due to the limitations of FIA, this analysis has not directly tested whether TIMO/REIT has lower basal area, just that private ownership does. However, since TIMO/REIT makes up most of private forestland in the study region, the results likely mean that TIMO/REIT ownership has a lower basal area than other ownership types as well, but we have not directly tested it.
+
+Fiancialized ownership has not been around for a long time, and is a recent arrival. The difference I fonud in this analysis could be a legacy of the condition of the land that investment owners purchased, and not their impact post purchase. Given more time, I would use the temporal scale of the FIA data to do a time series analysis to directly address this question. We could compare the earliest sampling of plots, from 2001-2011, with the most recent sampling of plots, from 2015-2024, and see if mean basal area has changed within each ownership category. With investment ownership mostly arriving in the early 2000s, these two time periods would capture a before/during and an after, allowing us to more directly address if TIMO/REIT has been a departure from other forms of private ownership, or is simply continuing long standing differences between private and public ownerships. Essentially, is TIMO/REIT ownership uniquely bad or simply the newest variant of private ownership?
+
+While basal area is a good metric of forest health and structure, its a simple one. Generally, in a context like Oregon, higher basal area is more desirable and closer to the natural state. However, there might be some forest types where more basal area does not strictly equal better, and in the context of changing wildire regimes, dense forests may carry higher wildfire risks. Evaluating more metrics against ownership, such as average tree size, stand age, and density of saplings/seedlings would provide a more complete picture of the effects of ownership. That is not to discount basal area. It is the metric used in most scientific publications using FIA data, and is a reasonable overall measure of forest structure and health.
+
+As usual with good scientific analysis, this project opens more questions for me than it answers. That being said, it does provide good evidence for the specific question of "does private ownership (and subsequently REIT/TIMOs) have lower basal areas than other forms of ownership?". I hope this project has convincingly shown you that they do.

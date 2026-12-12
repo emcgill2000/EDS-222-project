@@ -122,17 +122,33 @@ window.Quarto = {
 
 <section id="financialization-of-oregon-timberland-and-its-effect-on-forest-density" class="level1">
 <h1>Financialization of Oregon Timberland and Its Effect on Forest Density</h1>
+<section id="elijah-mcgill-for-eds-222" class="level4">
+<h4 class="anchored" data-anchor-id="elijah-mcgill-for-eds-222">Elijah McGill for EDS 222</h4>
+</section>
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>A significan</p>
+<p>A significant portion of American forest land is privately owned.</p>
+<p>A large portion of American forest land is privately owned and managed for timber and other forest products. Privately owned timberland matters for conservation both because of the large acreage under private ownership, and its relationship with adjacent conservation owned land. Who owns this private timberland is important, because different models of forest ownership manage their land very differently (1). These differing management strategies have impacts on various metrics of forest structure and health (2, 3). There was major turnover in the ownership of private forestland in the United States around the turn of the 21st century, with financialized (investment) forms of ownership, known as Timber Investment Trust Organizations (TIMOs) and Real Estate Investment Trusts (REITs) taking over from traditional timber management companies due to changes in the tax code (4). Oregon, Maine, and the south were particularly affected by this ownership turnover. Understanding how these novel financialized forms of ownership are affecting forest health, metrics, and disturbance regimes is crucial for American conservation. Regional conservation plans depend on properly understanding the unconserved matrix and conservation organizations frequently purchase ex-timberland. Carbon credit programs make assumptions about forest density and behaviors that this question can challenge or validate. Policy makers can incentivize or disincetivize forms of forest ownership and management.</p>
+<p>Research on the impacts of financialized forest ownership can help answer these questions and improve conservation efforts in the impacted regions. Studies on REITs/TIMOS have mostly focused on Maine/New England and the South (1, 4-7). Oregon is the western state with the largest TIMO/REIT presence and is understudied. One of the difficulties with studying the impacts of TIMOs/REITs is opaqueness of ownership. In Oregon, the Oregon Coast Range Association has done the hard work of creating detailed maps of all TIMO/REIT ownership in the western part of the state in 2020 (8). This makes Oregon a ripe location for future research on the impacts of TIMOs/REITs, especially their impacts on western phenomena like forest fire.</p>
+<p>This project provides a baseline for the impacts of financialized forest ownership in Oregon. I use Forest Inventory and Analysis (FIA) data to quantify how basal area on privately owned forest compares to basal area of other ownership types in western Oregon. FIA data only provides ownership to category “Private”, but TIMOs and REITs make up 62% of private timberland in Western Oregon (8). Therefore, a study of private timberland’s effect on basal area should capture much of the effect of TIMOs and REITs.</p>
+<ol type="1">
+<li><a href="https://doi.org/10.1016/j.foreco.2006.03.009" class="uri">https://doi.org/10.1016/j.foreco.2006.03.009</a></li>
+<li><a href="https://doi.org/10.1016/j.foreco.2018.04.012" class="uri">https://doi.org/10.1016/j.foreco.2018.04.012</a></li>
+<li><a href="https://doi.org/10.2307%2F2269599" class="uri">https://doi.org/10.2307%2F2269599</a></li>
+<li><a href="https://doi.org/10.1093/jofore/fvab013" class="uri">https://doi.org/10.1093/jofore/fvab013</a></li>
+<li><a href="https://doi.org/10.5849/jof.12-015" class="uri">https://doi.org/10.5849/jof.12-015</a></li>
+<li><a href="https://doi.org/10.1093/jofore/fvab013" class="uri">https://doi.org/10.1093/jofore/fvab013</a></li>
+<li><a href="https://doi.org/10.5849/forsci.10-041" class="uri">https://doi.org/10.5849/forsci.10-041</a></li>
+<li><a href="https://coastrange.org/challenging-wall-street-forestry/ownership/" class="uri">https://coastrange.org/challenging-wall-street-forestry/ownership/</a></li>
+</ol>
 </section>
 <section id="data-source" class="level2">
 <h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
-<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot per every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing both a snapshot of American forests, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the plot and conditions tables for Oregon, downloaded from the FIA datamart, found at: <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart" class="uri">https://research.fs.usda.gov/products/dataandtools/fia-datamart</a></p>
+<p>The data used in this project is taken from the USFS’s Forest Inventory and Analayis (FIA) program. FIA collects nationwide forest data, with one plot per every 6,000 acres across the entire forested United States. Plots are resampled every 5 or 10 years (10 years in Oregon), providing both a snapshot of American forests, and how they are changing over time. FIA data is provided to the public in numerous tables, which can be linked to each other. This project uses the PLOT and CONDITION tables for Oregon, downloaded from the FIA datamart, found at: <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart" class="uri">https://research.fs.usda.gov/products/dataandtools/fia-datamart</a></p>
 <p>The current FIA user guide (as of the time of this project) is found here, and provides more information on FIA data structure : <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="uri">https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi</a></p>
-<p>FIA’s biggest limitation is its congressionally mandated concern for the privacy of private owners and secrey of plot locations. All forms of private ownership are grouped together. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, it can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.</p>
+<p>FIA’s biggest limitation is its congressionally mandated concern for the privacy of private owners and secrecy of plot locations. All forms of private ownership are grouped together, from small family owners to corporate giants like Weyerhauser. While this blog post attempts to answer questions specifically about REIT/TIMO ownership, the data can only answer questions about private ownership more generally. Moreover, plot coordinates are fuzzed by as much as 1 kilometer, to hide their true location from tampering. Additionally, 20% of privately owned plots are swapped with another privately owned plot in the same county to anonymize plots in large single landowner parcels. In a state like Oregon, where a county can range from coastal rainforest to high elevation dry areas, that can make it unwise to join other spatial datasets with the FIA data by coordinates. At the scale of thousands of plots, the fuzzing and swapping is more likely to introduce noise than true error. However, it makes spatial inference with FIA data difficult and less exact.</p>
 <p>Raw FIA data were wrangled and cleaned prior to use in this blog post (see “1_clean_data.R” for the code). The COND and PLOT tables were joined, and only relevant variables were kept.</p>
-<p>I trimmed the data by a number of criteria. Only fully forested plots were included (partially forested plots would affect basal area calculations). Basal area NAs were removed, since plots with basal area 0 recorded in the data, and NAs indicate some other irregularity. I trimmed unrealistic outliers with basal areas &gt; 1500 square feet/acre from the dataset. The highest recorded basal area on the planet is 1415 square feet/acre in old growth redwood forests, meaning values above that are highly likely to be errors. <a href="https://doi.org/10.1007/s11258-005-2322-8" class="uri">https://doi.org/10.1007/s11258-005-2322-8</a>. Finally, REIT/TIMO ownership is mostly concentrated in the Coast Range and the Cascades. I trimmed the dataset to only include plots west of 121 degrees West longitude, to only include western Oregon forests with high REIT/TIMO ownership.</p>
+<p>I trimmed the data by a number of criteria. Only fully forested plots were included (partially forested plots would affect basal area calculations). Basal area NAs were removed, since plots with basal area 0 are recorded in the data, and NAs indicate some other irregularity. I trimmed unrealistic outliers with basal areas &gt; 1500 square feet/acre from the dataset. The highest recorded basal area on the planet is 1415 square feet/acre in old growth redwood forests, meaning values above that are highly likely to be errors. <a href="https://doi.org/10.1007/s11258-005-2322-8" class="uri">https://doi.org/10.1007/s11258-005-2322-8</a>. Finally, REIT/TIMO ownership is mostly concentrated in the Coast Range and the Cascades. I trimmed the dataset to only include plots west of 121 degrees West longitude, limiting the analysis to western Oregon forests with high REIT/TIMO ownership.</p>
 <p>FIAs own ownership classifications are numbers, and somewhat unhelpful. For this study, I grouped FIA ownership codes into functional groups. Codes 11-13 became “USFS”, 21-23 became “Department of the Interior (DOI)”“, 31 became”State”, 24, 25, 32, and 33 became “Other” (by far the smallest category), and 46 represents all “Private” ownership. See the FIA user manual linked above for more specific definitions of these categories.</p>
 </section>
 <section id="dag-and-variable-selection" class="level2">
@@ -166,35 +182,43 @@ Figure&nbsp;1: A Directed Acyclic Graph (DAG) of relevant variables
 <p><a href="#fig-DAG" class="quarto-xref">Figure&nbsp;1</a> shows the variables this project is considering. Our two variables of interest are in square boxes: ownership, the independent variable, and basal area, the dependent variable. Fire is a potential mediator, but since I am interested in total effect I will exclude it. Elevation is a confounder. It acts directly and indirectly on basal area, and also influences ownership type. As seen in <a href="#fig-Elevation" class="quarto-xref">Figure&nbsp;2</a>, USFS plots tend towards much higher elevation than other ownership types, and private ownership has the largest number of plots at low elevation. Therefore, I will include elevation as a confounder to close the statistical back door.</p>
 <p>Precipitation and temperature are the two biggest question mark variables. They are in general the two largest drivers of forest productivity, biomass, and basal area. However, there are a few reasons why I have decided to not include them in this analysis. First, in a state like Oregon with highly varying elevation, temperature and precipitation are both themselves mostly driven by elevation. Since elevation is already being included in the model, including temperature and precipitation is potentially redundant and collinear. Second, FIA does not provide temperature and precipitation data for its plots. Overlaying the plots onto a dataset like PRISM to derive temperature averages is certainly doable. However, with the location fuzzing and coordinate swapping anonymization that FIA uses, this would introduce new sources of noise. Since elevation is already likely capturing much of this dynamic, I want to avoid multicollinearity. I have chosen to only include elevation and not introduce a new source of error.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.2.1     ✔ readr     2.2.0
-✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
-✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2     
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#read in cleaned data</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>OregonFIA <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/CleanOregonFIA.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(OregonFIA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        PLT_CN INVYR COND_STATUS_CD OWNCD OWNGRPCD FORTYPCD STDAGE STDORGCD
+1 7.142604e+14  2020              1    22       20      201    145        0
+2 7.142604e+14  2020              1    22       20      999      0        0
+3 7.142604e+14  2020              1    22       20      201    135        0
+4 7.142605e+14  2020              1    22       20      201    155        0
+5 7.142604e+14  2020              1    22       20      201    600        0
+6 7.150507e+14  2020              1    31       30      911     55        0
+  DSTRBCD1   BALIVE           CN PREV_PLT_CN      LAT       LON ELEV Ownership
+1       22 369.5680 7.142604e+14          NA 42.99672 -123.2307 1300       DOI
+2        0  11.7973 7.142604e+14          NA 43.04522 -123.8380 1700       DOI
+3        0 313.2972 7.142604e+14          NA 43.04522 -123.8380 1700       DOI
+4       52 235.9143 7.142605e+14          NA 43.04832 -123.1665 1500       DOI
+5        0 474.8867 7.142604e+14          NA 43.09455 -123.7678 1900       DOI
+6        0 915.7815 7.150507e+14          NA 45.70860 -123.6617 2100     State</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">222</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#read in cleaned data</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>OregonFIA <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/CleanOregonFIA.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(OregonFIA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      n
+1 20444</code></pre>
+</div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#show relationship between elevation and ownership</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(OregonFIA, <span class="fu">aes</span>(<span class="at">x =</span> ELEV, <span class="at">fill =</span> Ownership)) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Ownership) <span class="sc">+</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"Elevation (feet)"</span>) <span class="sc">+</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#show relationship between elevation and ownership</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(OregonFIA, <span class="fu">aes</span>(<span class="at">x =</span> ELEV, <span class="at">fill =</span> Ownership)) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">n.breaks =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Ownership) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"Elevation (feet)"</span>) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Count"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-Elevation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -361,7 +385,7 @@ Figure&nbsp;4: Checking Normality with a Q-Q Plot
 <img src="blog-post_files/figure-html/fig-Homoscedasticity-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Homoscedasticity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Checking Homescedasticity and Linearity
+Figure&nbsp;5: Checking Homoscedasticity and Linearity
 </figcaption>
 </figure>
 </div>
@@ -429,7 +453,7 @@ OwnershipUSFS      1.0006386   1.0710513
 ELEV               0.9998832   0.9998980</code></pre>
 </div>
 </div>
-<p>Looking at the summary, all <span class="math inline">\(\beta\)</span> are significant in this model (though the USFS dummy variable is only barely significant, with p = 0.0463). Every ownership category is significantly different from DOI. We reject the <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_2\)</span> = 0 and conclude that there is evidence that private ownership has lower basal area than DOI ownership when elevation is held constant.</p>
+<p>Looking at the summary, all <span class="math inline">\(\beta\)</span> are significant in this model (though the USFS dummy variable is only barely significant, with p = 0.0463). Every ownership category is significantly different from DOI. We reject the null hypothesis <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_2\)</span> = 0 and conclude that there is evidence that private ownership has lower basal area than DOI ownership when elevation is held constant.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -440,7 +464,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>While elevation is not our variable of interest, a quick intepretation of its coefficient. Exponentiated, the variable for elevation is 0.9998906. This means that for every foot increase in elevation, the expected basal area is 99.98906% of the foot below. This may not seem like much, but for each 1,000 feet in elevation gain, it’s approximately a 10% decrease in basal area. Considering that forests range up to 8,000 feet in Oregon, this makes sense.</p>
+<p>While elevation is not our variable of interest, a quick intepretation of its coefficient. Exponentiated, the variable for elevation is 0.9998906. This means that for every foot increase in elevation, the expected basal area is 99.98906% of the foot below. This may not seem like much, but for each 1,000 feet in elevation gain, it’s approximately a 10% decrease in basal area. Considering that forests range up to 8,000 feet in Oregon, a treeline forest would have approximately 42% the expected basal area of a sea level forest. While that’s a bit high, it’s a reasonable value, and if we recall <a href="#fig-Normality" class="quarto-xref">Figure&nbsp;4</a>, it’s at the upper extremes that our model breaksdown.</p>
 </div>
 </div>
 <p>Since the model is in log space, we must exponentiate the <span class="math inline">\(\beta\)</span> attached to each ownership dummy variable to contextualize it. Exponentiated, each ownership <span class="math inline">\(\beta\)</span> is the multiplicative relationship to the intercept (DOI ownership), holding elevation constant. Eg OwnershipPrivate exponentiated is 0.5465551, which means its expected value is ~55% of DOI’s value.</p>
@@ -456,24 +480,19 @@ Note
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(own_means)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"OwnershipDOI"</span></span>
 <span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="co">#cleanup confidence intervals as tibble</span></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>own_confint <span class="ot">&lt;-</span> <span class="fu">as.tibble</span>(exp_confint, <span class="at">rownames =</span> <span class="st">"Owner"</span>)[<span class="sc">-</span><span class="dv">6</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: `as.tibble()` was deprecated in tibble 2.0.0.
-ℹ Please use `as_tibble()` instead.
-ℹ The signature and semantics have changed, see `?as_tibble`.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>own_confint<span class="sc">$</span>Owner[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"OwnershipDOI"</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">#multiply exponentiated confidence intervals by DOI mean</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>own_confint[<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> own_confint[<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">*</span> intercept</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co">#combine means and confidence intervals into tibble</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>own_val <span class="ot">&lt;-</span> <span class="fu">tibble</span>(own_confint, own_means)</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="co">#clean ownership names</span></span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>own_val <span class="ot">&lt;-</span> <span class="fu">mutate</span>(own_val, <span class="at">Owner =</span> <span class="fu">str_remove</span>(Owner, <span class="fu">fixed</span>(<span class="st">"Ownership"</span>)))</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>own_val</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>own_confint <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(exp_confint, <span class="at">rownames =</span> <span class="st">"Owner"</span>)[<span class="sc">-</span><span class="dv">6</span>, ]</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>own_confint<span class="sc">$</span>Owner[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"OwnershipDOI"</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="co">#multiply exponentiated confidence intervals by DOI mean</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>own_confint[<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> own_confint[<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">*</span> intercept</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="co">#combine means and confidence intervals into tibble</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>own_val <span class="ot">&lt;-</span> <span class="fu">tibble</span>(own_confint, own_means)</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="co">#clean ownership names</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>own_val <span class="ot">&lt;-</span> <span class="fu">mutate</span>(own_val, <span class="at">Owner =</span> <span class="fu">str_remove</span>(Owner, <span class="fu">fixed</span>(<span class="st">"Ownership"</span>)))</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>own_val</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 4
   Owner   `2.5 %` `97.5 %` own_means
@@ -485,11 +504,11 @@ Note
 5 USFS       233.     250.      241.</code></pre>
 </div>
 </div>
-<p>Then we plot the mean and confidence interval for each ownership, so we can get an easily understandbale reference of how ownerships compare.</p>
+<p>Now we can plot the mean and confidence interval for each ownership, so we can easily reference ownerships against each other.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(own_val, <span class="fu">aes</span>(<span class="at">x =</span> Owner, <span class="at">y =</span> own_means, <span class="at">color =</span> Owner)) <span class="sc">+</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="at">ymax =</span> <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>)) <span class="sc">+</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Basal Area (square feet/acre)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(own_val, <span class="fu">aes</span>(<span class="at">x =</span> Owner, <span class="at">y =</span> own_means, <span class="at">color =</span> Owner)) <span class="sc">+</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="at">ymax =</span> <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Basal Area (square feet/acre)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-Ownership-values" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -505,10 +524,13 @@ Figure&nbsp;6: Means and 95% Confidence Intervals for Each Ownership Category
 </div>
 <p>As we can see in <a href="#fig-Ownership-values" class="quarto-xref">Figure&nbsp;6</a>, DOI and USFS owned land have significnatly higher basal areas than other ownership types. Private ownership has the lowest mean value, though its confidence interval overlaps with that of Other. State owned land sits somewhere in the middle.</p>
 </section>
-<section id="discussion" class="level2">
-<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>De to the limitations of FIA, what I have shown in this blog is that private land has a lower basal area than other ownership types. Due to TIMO/REIT making up most of private forestland in the study region, this likely means that TIMO/REIT land has a lower basal area than other ownership types as well, but we have not directly tested it.</p>
-<p>Basal area is only a very basic measure of forest structure and health. Generally, in a context like Oregon, higher basal area is more desirable and closer to the natural state. However, there might be some forest types where more basal area does not strictly equal better.</p>
+<section id="discussion-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-and-limitations">Discussion and Limitations</h2>
+<p>While this analysis has clearly shown the difference in basal area between private and public ownership, there are some important limitations to discuss and contextualize the results.</p>
+<p>Due to the limitations of FIA, this analysis has not directly tested whether TIMO/REIT has lower basal area, just that private ownership does. However, since TIMO/REIT makes up most of private forestland in the study region, the results likely mean that TIMO/REIT ownership has a lower basal area than other ownership types as well, but we have not directly tested it.</p>
+<p>Fiancialized ownership has not been around for a long time, and is a recent arrival. The difference I fonud in this analysis could be a legacy of the condition of the land that investment owners purchased, and not their impact post purchase. Given more time, I would use the temporal scale of the FIA data to do a time series analysis to directly address this question. We could compare the earliest sampling of plots, from 2001-2011, with the most recent sampling of plots, from 2015-2024, and see if mean basal area has changed within each ownership category. With investment ownership mostly arriving in the early 2000s, these two time periods would capture a before/during and an after, allowing us to more directly address if TIMO/REIT has been a departure from other forms of private ownership, or is simply continuing long standing differences between private and public ownerships. Essentially, is TIMO/REIT ownership uniquely bad or simply the newest variant of private ownership?</p>
+<p>While basal area is a good metric of forest health and structure, its a simple one. Generally, in a context like Oregon, higher basal area is more desirable and closer to the natural state. However, there might be some forest types where more basal area does not strictly equal better, and in the context of changing wildire regimes, dense forests may carry higher wildfire risks. Evaluating more metrics against ownership, such as average tree size, stand age, and density of saplings/seedlings would provide a more complete picture of the effects of ownership. That is not to discount basal area. It is the metric used in most scientific publications using FIA data, and is a reasonable overall measure of forest structure and health.</p>
+<p>As usual with good scientific analysis, this project opens more questions for me than it answers. That being said, it does provide good evidence for the specific question of “does private ownership (and subsequently REIT/TIMOs) have lower basal areas than other forms of ownership?”. I hope this project has convincingly shown you that they do.</p>
 </section>
 </section>
 
