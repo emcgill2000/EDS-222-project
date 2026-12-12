@@ -22,7 +22,7 @@ FIAs own ownership classifications are numbers, and somewhat unhelpful. For this
 
 ## DAG and Variable Selection
 
-```{mermaid}
+```{mermaid DAG}
 %%| label: fig-DAG
 %%| fig-cap: "A Directed Acyclic Graph (DAG) of relevant variables"
 flowchart LR
@@ -39,10 +39,9 @@ flowchart LR
 
 @fig-DAG shows the variables this project is considering. Our two variables of interest are in square boxes: ownership, the independent variable, and basal area, the dependent variable. Fire is a potential mediator, but since I am interested in total effect I will exclude it. Elevation is a confounder. It acts directly and indirectly on basal area, and also influences ownership type. As seen in @fig-Elevation, USFS plots tend towards much higher elevation than other ownership types, and private ownership has the largest number of plots at low elevation. Therefore, I will include elevation as a confounder to close the statistical back door.
 
-Precipitation and temperature are the two biggest question mark variables. They are in general the two largest drivers of forest productivity, biomass, and basal area. However, there are a few reasons why I have decided to not include them in this analysis. First, in a state like Oregon with highly varying elevation, temperature and precipitation are both themselves mostly driven by elevation. Since elevation is already being included in the model, including temperature and precipitation is potentially redundant. Second, FIA does not provide temperature and precipitation data for its plots. Overlaying the plots onto a dataset like PRISM to derive temperature averages is certainly doable. However, with the location fuzzing and coordinate swapping anonymization that FIA uses, this would introduce new sources of noise. Since elevation is already likely capturing much of this dynamic, I want to avoid multicollinearity. I have chosen to only include elevation and not introduce a new source of error.
+Precipitation and temperature are the two biggest question mark variables. They are in general the two largest drivers of forest productivity, biomass, and basal area. However, there are a few reasons why I have decided to not include them in this analysis. First, in a state like Oregon with highly varying elevation, temperature and precipitation are both themselves mostly driven by elevation. Since elevation is already being included in the model, including temperature and precipitation is potentially redundant and collinear. Second, FIA does not provide temperature and precipitation data for its plots. Overlaying the plots onto a dataset like PRISM to derive temperature averages is certainly doable. However, with the location fuzzing and coordinate swapping anonymization that FIA uses, this would introduce new sources of noise. Since elevation is already likely capturing much of this dynamic, I want to avoid multicollinearity. I have chosen to only include elevation and not introduce a new source of error.
 
-```{r}
-#setup
+```{r setup}
 library(tidyverse)
 set.seed(222)
 
@@ -65,7 +64,7 @@ ggplot(OregonFIA, aes(x = ELEV, fill = Ownership)) +
 
 ## Model Selection
 
-```{r}
+```{r BA-distribution}
 #| label: fig-Distribution
 #| fig-cap: "Distribution of Basal Area"
 
@@ -76,7 +75,7 @@ ggplot(OregonFIA, aes(BALIVE)) +
     
 ```
 
-```{r}
+```{r 0-count}
 #count number of 0s
 sum(OregonFIA$BALIVE == 0)
 ```
@@ -89,7 +88,7 @@ In the data cleaning, we removed all plots that FIA considered as even partially
 
 In the section above, I defined the variables I will use in my model. The response variable I am measuring, basal area, is continous. I am comparing categories and could use an ANOVA with a post-hoc test, like a Tukey HSD, to compare the categories instad of a linear model. However, since I am trying to control for a continous confounding variable though, a generalized linear regresion provides more flexibility.
 
-Since my predictor variable is categorical, each category beyond the reference (which is DOI) will be a dummy variable. DOI is a good reference level scientifically, as NPS managed land is most likely the least managed and most natural on the landscape. BLM generally does not manage intensively for forestry either.
+Since my predictor variable is categorical, each category beyond the reference (which is DOI) will be a dummy variable. DOI is a good reference level scientifically, as NPS managed land is arguably the most natural and least managed ownership grouping. BLM generally does not manage intensively for forestry either.
 
 Written in statistical notation, the model I am using is:
 $$
@@ -100,45 +99,45 @@ $$
 log(\mu) = \beta_0 + \beta_1 \times \text{Other} + \beta_2 \times \text{Private} + \beta_3 \times \text{State} + \beta_4 \times \text{USFS} + \beta_5 \times \text{ELEV}
 $$
 
+The Tweedie model I am using is essentially a compound Poisson-Gammma distribution. The simple version is that at each point it sums N Gamma distributions, where N is Poisson distributed. So, when N = 0, the variable is 0, and when N $!=$ 0, it is approximately Gamma distributed. The math from the Tweedie parameters defined above to the Gamma and Poisson is complex and I won't get into here.
+
 ## Hypotheses
 
-My hypothesis is that private forest ownership (of which a major portion is TIMO/REIT ownership) will have lower basal area measured in square feet/acre than other ownership types like USFS, State, and Department of the Interior, when elevation is held constant.
+My hypothesis is that private forest ownership (of which a major portion is TIMO/REIT ownership) will have lower basal area measured in square feet/acre than the reference ownership type, DOI.
 
-$H_0$: There is no difference in basal area between ownerships. $\beta_1$ = $\beta_2$ = $\beta_3$ = $\beta_4$ = 0
+$H_0$: There is no difference in basal area between ownerships. $\beta_2$ = 0
 
-$H_A$: There is a difference in basal area between between private ownership and at least the reference.
-
-$\beta_1$ = $\beta_2$ = $\beta_3$ = $\beta_4$ = 0
+$H_A$: There is a difference in basal area between between private ownership and the reference.
+$\beta_2$ $!=$ 0
 
 ## Model
 
-I will fit a Tweedie model with basal area as the response, and ownership and elevation as the predictors.
+I will fit a Tweedie model with basal area as the response, and ownership (as a series of dummy variables) and elevation as the predictors.
 
 First, I need to find the optimal power variance parameter (p) to pass into the glm
-```{r}
+```{r best-p}
 library(tweedie)
 library(statmod)
 
-profile_p <- tweedie_profile(
+profile <- tweedie_profile(
   BALIVE ~ Ownership + ELEV, 
   data = OregonFIA, 
   p.vec = seq(1.1, 1.9, by = 0.1))
-best_p <- profile_p$p.max
+best_p <- profile$p.max
 ```
 
-Now that I have the optimal p, I pass it into `glm`
-```{r}
+Now that I have the optimal p, I pass it into `glm` with `family = tweedie()`.
+```{r glm-tweedie}
 ownership_glm <- glm(
   BALIVE ~ Ownership + ELEV, 
   data = OregonFIA,
   family = tweedie(var.power = best_p, link.power = 0))
 summary(ownership_glm)
-tweedie_AIC(ownership_glm)
 ```
 
-Let's check the residual plots. Since I used a Tweedie model, which inherently predicts a skew, I can't use `plot(ownership_glm)`. Instead, I will use `qresid` and randomized quantile residuals.
+Let's check the residual plots to see how well my model fits the data. Since I used a Tweedie model, which inherently predicts a skew, I can't use `plot(ownership_glm)`. Instead, I will use `qresid` and randomized quantile residuals.
 
-```{r}
+```{r qqplot}
 #| label: fig-Normality
 #| fig-cap: "Checking Normality with a Q-Q Plot"
 
@@ -151,7 +150,7 @@ qqline(residual_q)
 ```
 
 
-```{r}
+```{r fitted-plot}
 #| label: fig-Homoscedasticity
 #| fig-cap: "Checking Homescedasticity and Linearity"
 
@@ -167,15 +166,75 @@ As seen in @fig-Normality, the residual quantiles fall pretty close to the line,
 
 Overall, our residuals look good and our model is a reasonable fit for the data.
 
-
 ## Intepretation
 
-How to interpret Tweedie coefficients? Log transform?
+Since there is a log link in my Tweedie model, we cannot interpret the coefficients directly, but instead need to exponentiate them.
 
-Scatterplot of elevation, ownership by color.
+```{r exponentiate}
+coef <- coef(ownership_glm)
+exp_coef <- exp(coef)
 
-## Further Questions and Future Directions
+confint <- confint(ownership_glm)
+exp_confint <- exp(confint)
+```
+
+Now let's look at the original coefficients from the model, which are in log space, and the exponentiated coefficient and confidence intervals
+```{r coef-confint}
+summary(ownership_glm)
+exp_coef
+exp_confint
+```
+
+Looking at the summary, all $\beta$ are significant in this model (though the USFS dummy variable is only barely significant, with p = 0.0463). Every ownership category is significantly different from DOI. We reject the $H_0$: $\beta_2$ = 0 and conclude that there is evidence that private ownership has lower basal area than DOI ownership when elevation is held constant.
+
+::: {.callout-note}
+While elevation is not our variable of interest, a quick intepretation of its coefficient. Exponentiated, the variable for elevation is 0.9998906. This means that for every foot increase in elevation, the expected basal area is 99.98906% of the foot below. This may not seem like much, but for each 1,000 feet in elevation gain, it's approximately a 10% decrease in basal area. Considering that forests range up to 8,000 feet in Oregon, this makes sense.
+:::
+
+Since the model is in log space, we must exponentiate the $\beta$ attached to each ownership dummy variable to contextualize it. Exponentiated, each ownership $\beta$ is the multiplicative relationship to the intercept (DOI ownership), holding elevation constant. Eg OwnershipPrivate exponentiated is 0.5465551, which means its expected value is ~55% of DOI's value. 
+
+First we create a tibble, where we use the exponentiated $\beta$ as multiplicative factors to get the expected mean and confidence interval of each ownership group.
+```{r tibble-ownership}
+#pullout the intercept aka the mean of DOI
+intercept <- exp_coef[1]
+
+#multiply and cleanup means
+own_means <- exp_coef[-6]
+own_means[-1] <- own_means[-1] * intercept
+own_means[1] <- intercept
+names(own_means)[1] <- "OwnershipDOI"
+
+#cleanup confidence intervals as tibble
+own_confint <- as.tibble(exp_confint, rownames = "Owner")[-6, ]
+own_confint$Owner[1] <- "OwnershipDOI"
+
+#multiply exponentiated confidence intervals by DOI mean
+own_confint[2:5, 2:3] <- own_confint[2:5, 2:3] * intercept
+
+#combine means and confidence intervals into tibble
+own_val <- tibble(own_confint, own_means)
+
+#clean ownership names
+own_val <- mutate(own_val, Owner = str_remove(Owner, fixed("Ownership")))
+
+own_val
+```
+
+Then we plot the mean and confidence interval for each ownership, so we can get an easily understandbale reference of how ownerships compare.
+
+```{r plot-ownership}
+#| label: fig-Ownership-values
+#| fig-cap: "Means and 95% Confidence Intervals for Each Ownership Category"
+
+ggplot(own_val, aes(x = Owner, y = own_means, color = Owner)) +
+  geom_pointrange(aes(ymin = `2.5 %`, ymax = `97.5 %`)) +
+  ylab("Basal Area (square feet/acre)")
+```
+
+As we can see in @fig-Ownership-values, DOI and USFS owned land have significnatly higher basal areas than other ownership types. Private ownership has the lowest mean value, though its confidence interval overlaps with that of Other. State owned land sits somewhere in the middle.
+
+## Discussion
+
+Due to the limitations of FIA, what I have shown in this blog is that private land has a lower basal area than other ownership types. Due to TIMO/REIT making up most of private forestland in the study region, this likely means that TIMO/REIT land has a lower basal area than other ownership types as well, but we have not directly tested it.
 
 Basal area is only a very basic measure of forest structure and health. Generally, in a context like Oregon, higher basal area is more desirable and closer to the natural state. However, there might be some forest types where more basal area does not strictly equal better.
-
-The lack of specificity of this ownership is a major limitation
